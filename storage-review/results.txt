@@ -1,0 +1,25 @@
+original
+encode: old file replaced=1
+truncated readback accepted=256/256
+write attempts after size failure=4/4
+single-pass mixed saves (unresolved)=4/4
+('encode',)
+encode: old file replaced=0
+truncated readback accepted=256/256
+write attempts after size failure=4/4
+single-pass mixed saves (unresolved)=4/4
+('length',)
+encode: old file replaced=1
+truncated readback accepted=0/256
+write attempts after size failure=4/4
+single-pass mixed saves (unresolved)=4/4
+('size',)
+encode: old file replaced=1
+truncated readback accepted=256/256
+write attempts after size failure=0/4
+single-pass mixed saves (unresolved)=4/4
+('encode', 'length', 'size')
+encode: old file replaced=0
+truncated readback accepted=0/256
+write attempts after size failure=0/4
+single-pass mixed saves (unresolved)=4/4

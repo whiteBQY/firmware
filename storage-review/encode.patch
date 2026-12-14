@@ -1,0 +1,49 @@
+--- a/src/SafeFile.h
++++ b/src/SafeFile.h
+@@ -35,7 +35,8 @@
+      *
+      * @return false for failure
+      */
+-    bool close();
++    // Pass false if the producer failed, even when the bytes written so far are intact.
++    bool close(bool commit = true);
+ 
+   private:
+     /// Read our (closed) tempfile back in and compare the hash
+--- a/src/SafeFile.cpp
++++ b/src/SafeFile.cpp
+@@ -64,7 +64,7 @@
+  *
+  * @return false for failure
+  */
+-bool SafeFile::close()
++bool SafeFile::close(bool commit)
+ {
+     if (!f)
+         return false;
+@@ -72,6 +72,14 @@
+     spiLock->lock();
+     f.close();
+     spiLock->unlock();
++
++    if (!commit) {
++        concurrency::LockGuard g(spiLock);
++        String filenameTmp = filename;
++        filenameTmp += ".tmp";
++        FSCom.remove(filenameTmp.c_str());
++        return false;
++    }
+ 
+     if (!testReadback())
+         return false;
+--- a/src/mesh/NodeDB.cpp
++++ b/src/mesh/NodeDB.cpp
+@@ -3404,7 +3404,7 @@
+         okay = true;
+     }
+ 
+-    bool writeSucceeded = f.close();
++    bool writeSucceeded = f.close(okay);
+ 
+     if (!okay || !writeSucceeded) {
+         LOG_ERROR("Can't write prefs");
