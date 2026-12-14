@@ -1,0 +1,16 @@
+--- a/src/mesh/NodeDB.cpp
++++ b/src/mesh/NodeDB.cpp
+@@ -5169,6 +5169,13 @@
+             LOG_ERROR("Backup missing requested preference section");
+             return false;
+         }
++        // Reject sections that startup would discard before changing any live preferences.
++        if (success && (((restoreWhat & SEGMENT_CONFIG) && backup.config.version < DEVICESTATE_MIN_VER) ||
++                        ((restoreWhat & SEGMENT_MODULECONFIG) && backup.module_config.version < DEVICESTATE_MIN_VER) ||
++                        ((restoreWhat & SEGMENT_CHANNELS) && backup.channels.version < DEVICESTATE_MIN_VER))) {
++            LOG_ERROR("Requested backup section is too old to load at startup");
++            return false;
++        }
+         if (success) {
+             if (restoreWhat & SEGMENT_CONFIG) {
+                 config = backup.config;
