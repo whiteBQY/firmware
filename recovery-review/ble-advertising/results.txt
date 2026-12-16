@@ -1,0 +1,2 @@
+patched=0 cases=23 stranded_after_transient=10 attempts_while_inactive_or_draining=2 redundant_restarts=2
+patched=1 cases=23 stranded_after_transient=0 attempts_while_inactive_or_draining=0 redundant_restarts=0
